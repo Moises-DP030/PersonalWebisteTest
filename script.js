@@ -24,8 +24,8 @@ function getProjects() {
     {
       title: 'Text Adventure Game',
       description: 'A personal site refresh focused on clean structure, warm visuals, and responsive design.',
-      primaryTag: 'Web',
-      secondaryTag: 'HTML/CSS/JS',
+      primaryTag: 'App',
+      secondaryTag: 'Java',
       liveUrl: 'https://github.com/Moises-DP030/Text-Adventure-Game.git',
       codeUrl: 'https://github.com/Moises-DP030/Text-Adventure-Game.git',
       gradient: 'linear-gradient(135deg, #d98a5a, #e8bf8f)'
