@@ -1,7 +1,121 @@
 document.addEventListener('DOMContentLoaded', () => {
-  const yearNode = document.getElementById('year');
+  // Keep footer year current automatically.
+  setCurrentYear();
 
+  // Build all project cards from one editable list.
+  renderProjects();
+
+  // Animate sections when they enter the viewport.
+  enableScrollReveal();
+});
+
+// Updates the footer with the current year.
+function setCurrentYear() {
+  const yearNode = document.getElementById('year');
   if (yearNode) {
     yearNode.textContent = new Date().getFullYear();
   }
-});
+}
+
+// This list controls the project cards shown on the page.
+// Edit title, description, tags, and links to publish your own work.
+function getProjects() {
+  return [
+    {
+      title: 'Text Adventure Game',
+      description: 'A personal site refresh focused on clean structure, warm visuals, and responsive design.',
+      primaryTag: 'Web',
+      secondaryTag: 'HTML/CSS/JS',
+      liveUrl: 'https://github.com/Moises-DP030/Text-Adventure-Game.git',
+      codeUrl: 'https://github.com/Moises-DP030/Text-Adventure-Game.git',
+      gradient: 'linear-gradient(135deg, #d98a5a, #e8bf8f)'
+    },
+    {
+      title: 'Student Utility Tool',
+      description: 'A simple utility app concept to organize tasks and keep track of weekly priorities.',
+      primaryTag: 'App',
+      secondaryTag: 'In Progress',
+      liveUrl: '#contact',
+      codeUrl: '#contact',
+      gradient: 'linear-gradient(135deg, #b56e44, #d9a26e)'
+    },
+    {
+      title: 'UI Practice Collection',
+      description: 'Small interface experiments for practicing spacing, typography, and component consistency.',
+      primaryTag: 'Design',
+      secondaryTag: 'Practice',
+      liveUrl: '#contact',
+      codeUrl: '#contact',
+      gradient: 'linear-gradient(135deg, #e3aa7f, #c77947)'
+    }
+  ];
+}
+
+// Creates project card HTML for one project object.
+function createProjectCard(project) {
+  const card = document.createElement('article');
+  card.className = 'project-card';
+
+  const visual = document.createElement('div');
+  visual.className = 'project-visual';
+  visual.style.background = project.gradient;
+
+  const body = document.createElement('div');
+  body.className = 'project-body';
+
+  body.innerHTML = `
+    <div class="project-meta">
+      <span class="pill">${project.primaryTag}</span>
+      <span class="pill pill-muted">${project.secondaryTag}</span>
+    </div>
+    <h3>${project.title}</h3>
+    <p>${project.description}</p>
+    <div class="project-actions">
+      <a class="button" href="${project.liveUrl}" target="_blank" rel="noreferrer">Live</a>
+      <a class="button button-secondary" href="${project.codeUrl}" target="_blank" rel="noreferrer">Code</a>
+    </div>
+  `;
+
+  card.append(visual, body);
+  return card;
+}
+
+// Renders all projects into the project grid container.
+function renderProjects() {
+  const container = document.getElementById('project-grid');
+  if (!container) {
+    return;
+  }
+
+  const projects = getProjects();
+  projects.forEach((project) => {
+    container.appendChild(createProjectCard(project));
+  });
+}
+
+// Adds a reveal effect when sections enter the viewport during scroll.
+function enableScrollReveal() {
+  const revealElements = document.querySelectorAll('.section-reveal');
+
+  if (!('IntersectionObserver' in window)) {
+    revealElements.forEach((element) => element.classList.add('visible'));
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    {
+      threshold: 0.14,
+      rootMargin: '0px 0px -30px 0px'
+    }
+  );
+
+  revealElements.forEach((element) => observer.observe(element));
+}
