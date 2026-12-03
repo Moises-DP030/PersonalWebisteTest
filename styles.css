@@ -1,3 +1,4 @@
+/* Theme colors and reusable visual values */
 :root {
   --bg: #f5efe4;
   --bg-soft: #efe4d2;
@@ -6,20 +7,23 @@
   --text: #2f2318;
   --muted: #6b5744;
   --line: rgba(93, 68, 46, 0.2);
-  --accent: #c4683a;
+  --accent: #4f0000;
   --accent-dark: #9f4f2d;
   --shadow-soft: 0 16px 36px rgba(125, 89, 60, 0.14);
   --shadow-card: 0 20px 40px rgba(108, 75, 52, 0.12);
 }
 
+/* Include padding and borders inside each element's declared width */
 * {
   box-sizing: border-box;
 }
 
+/* Makes anchor navigation scroll smoothly instead of jumping */
 html {
   scroll-behavior: smooth;
 }
 
+/* Base page typography, background, and text color */
 body {
   margin: 0;
   font-family: "Manrope", sans-serif;
@@ -31,16 +35,19 @@ body {
   line-height: 1.6;
 }
 
+/* Links inherit the surrounding text style rather than using browser defaults */
 a {
   color: inherit;
   text-decoration: none;
 }
 
+/* Centers content and limits its maximum width */
 .container {
   width: min(1120px, calc(100% - 2rem));
   margin: 0 auto;
 }
 
+/* Keeps navigation visible while scrolling */
 .site-header {
   position: sticky;
   top: 0;
@@ -50,6 +57,7 @@ a {
   border-bottom: 1px solid var(--line);
 }
 
+/* Aligns the brand and navigation across the header */
 .nav-wrap {
   min-height: 74px;
   display: flex;
@@ -82,6 +90,7 @@ a {
   color: var(--accent-dark);
 }
 
+/* Main heading and navigation button styles */
 .button {
   display: inline-flex;
   align-items: center;
@@ -121,10 +130,12 @@ a {
   border-color: transparent;
 }
 
+/* The hero section uses a two-column introduction layout */
 .hero {
   padding: 5.4rem 0 4rem;
 }
 
+/* Hero text and portrait/card share the available width */
 .hero-grid {
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
@@ -132,6 +143,7 @@ a {
   align-items: center;
 }
 
+/* Small uppercase label used above section and hero headings */
 .eyebrow {
   margin: 0 0 0.8rem;
   font-size: 0.72rem;
@@ -141,6 +153,7 @@ a {
   font-weight: 700;
 }
 
+/* Shared serif typography for headings */
 h1,
 h2,
 h3 {
@@ -148,6 +161,7 @@ h3 {
   letter-spacing: -0.03em;
 }
 
+/* Scales the main heading smoothly with the viewport */
 .hero h1 {
   margin: 0;
   font-size: clamp(2rem, 4.9vw, 4rem);
@@ -168,6 +182,7 @@ h3 {
   gap: 0.8rem;
 }
 
+/* Highlight card for a featured project or profile summary */
 .hero-card {
   padding: 1.5rem;
   border: 1px solid var(--line);
@@ -186,6 +201,7 @@ h3 {
   color: var(--muted);
 }
 
+/* Labels used for mini-stat descriptions */
 .label {
   margin: 0;
   color: var(--muted);
@@ -195,6 +211,7 @@ h3 {
   font-weight: 700;
 }
 
+/* Compact key-value statistics in the hero card */
 .mini-stats {
   list-style: none;
   margin: 1.4rem 0 0;
@@ -221,16 +238,19 @@ h3 {
   font-size: 0.93rem;
 }
 
+/* Shared vertical spacing for main page sections */
 .section {
   padding: 4.1rem 0;
 }
 
+/* Alternating section background */
 .muted {
   background: linear-gradient(180deg, rgba(239, 228, 210, 0.55), rgba(245, 238, 226, 0.66));
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
 }
 
+/* Header block above each content section */
 .section-head {
   margin-bottom: 2rem;
 }
@@ -245,6 +265,7 @@ h3 {
   color: var(--muted);
 }
 
+/* Places the About text and skills panel side by side */
 .about-grid {
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
@@ -256,6 +277,7 @@ h3 {
   color: var(--muted);
 }
 
+/* Container for the skill tags */
 .skills-panel {
   padding: 1.3rem;
   border: 1px solid var(--line);
@@ -270,6 +292,7 @@ h3 {
   font-size: 1.3rem;
 }
 
+/* Reusable pill-style skill tags */
 .tag-list {
   display: flex;
   flex-wrap: wrap;
@@ -286,12 +309,14 @@ h3 {
   font-weight: 600;
 }
 
+/* Three-column layout for project cards */
 .project-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1rem;
 }
 
+/* Card raises slightly when hovered */
 .project-card {
   height: 100%;
   border: 1px solid var(--line);
@@ -307,11 +332,13 @@ h3 {
   box-shadow: 0 22px 34px rgba(110, 74, 49, 0.15);
 }
 
+/* Fixed-height visual area at the top of each project card */
 .project-visual {
   height: 134px;
   border-bottom: 1px solid var(--line);
 }
 
+/* Text and actions inside each project card */
 .project-body {
   padding: 1.15rem;
 }
@@ -323,6 +350,7 @@ h3 {
   margin-bottom: 0.7rem;
 }
 
+/* Status and technology labels */
 .pill {
   display: inline-block;
   padding: 0.35rem 0.62rem;
@@ -359,6 +387,7 @@ h3 {
   margin-top: 1rem;
 }
 
+/* Footer layout and contact actions */
 .site-footer {
   padding: 4rem 0 1.6rem;
 }
@@ -394,6 +423,7 @@ h3 {
 }
 
 /* Elements with this class animate into view as users scroll */
+/* Elements with this class animate into view as users scroll */
 .section-reveal {
   opacity: 0;
   transform: translateY(20px);
@@ -405,6 +435,7 @@ h3 {
   transform: translateY(0);
 }
 
+/* Tablet breakpoint: collapse multi-column layouts into one column */
 @media (max-width: 920px) {
   .site-nav {
     display: none;
@@ -422,6 +453,7 @@ h3 {
   }
 }
 
+/* Mobile breakpoint: make action areas and buttons full width */
 @media (max-width: 620px) {
   .cta-row,
   .project-actions,

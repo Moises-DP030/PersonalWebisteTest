@@ -25,28 +25,28 @@ function getProjects() {
       title: 'Text Adventure Game',
       description: 'A personal site refresh focused on clean structure, warm visuals, and responsive design.',
       primaryTag: 'App',
-      secondaryTag: 'Java',
+      secondaryTag: 'In progress',
       liveUrl: 'https://github.com/Moises-DP030/Text-Adventure-Game.git',
       codeUrl: 'https://github.com/Moises-DP030/Text-Adventure-Game.git',
-      gradient: 'linear-gradient(135deg, #d98a5a, #e8bf8f)'
+      gradient: 'linear-gradient(135deg, #000000, #473520)'
     },
     {
-      title: 'Student Utility Tool',
-      description: 'A simple utility app concept to organize tasks and keep track of weekly priorities.',
-      primaryTag: 'App',
-      secondaryTag: 'In Progress',
-      liveUrl: '#contact',
-      codeUrl: '#contact',
-      gradient: 'linear-gradient(135deg, #b56e44, #d9a26e)'
+      title: 'Karel-Starter',
+      description: 'My work from the Karel weeks of COSC 10001 at TCU. Karel is a robot with very limited knowlage, that only knows 4 commands.',
+      primaryTag: 'Robot',
+      secondaryTag: 'Finished',
+      liveUrl: 'https://github.com/Moises-DP030/karel-starter.git',
+      codeUrl: 'https://github.com/Moises-DP030/karel-starter.git',
+      gradient: 'linear-gradient(135deg, #000000, #473520)'
     },
     {
-      title: 'UI Practice Collection',
-      description: 'Small interface experiments for practicing spacing, typography, and component consistency.',
-      primaryTag: 'Design',
-      secondaryTag: 'Practice',
-      liveUrl: '#contact',
-      codeUrl: '#contact',
-      gradient: 'linear-gradient(135deg, #e3aa7f, #c77947)'
+      title: 'Personal Website',
+      description: 'Small webpage project that will be used as a protafolio to show my projects, and connect with others. ',
+      primaryTag: 'Webpage',
+      secondaryTag: 'In progress ',
+      liveUrl: 'https://github.com/Moises-DP030/PersonalWebisteTest.git',
+      codeUrl: 'https://github.com/Moises-DP030/PersonalWebisteTest.git',
+      gradient: 'linear-gradient(135deg, #000000, #473520)'
     }
   ];
 }
