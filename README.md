@@ -11,7 +11,3 @@ This is a website that can be used a portafolio to connect with more people, and
 
 ![Screenshot 2](screenshots/Screenshot_2.png)
 ## Files
-
-- `index.html` — page structure and content
-- `styles.css` — layout, colors, and styling
-- `script.js` — small interactivity
