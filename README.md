@@ -7,9 +7,9 @@ This is a website that can be used a portafolio to connect with more people, and
 
 
 ## Screenshot
-![screenshot](Screenshot 1.png)
+![screenshot](screenshots/Screenshot_1.png)
 
-![screenshots](Screenshot 2.png)
+![Screenshot 2](screenshots/Screenshot_2.png)
 ## Files
 
 - `index.html` — page structure and content
