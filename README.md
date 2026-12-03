@@ -1,22 +1,15 @@
 # Personal Website
 
-A modern single-page personal portfolio website built with plain HTML, CSS, and JavaScript.
+A modern single-page personal portfolio website built with plain HTML, CSS, and JavaScript. I used an AI agent to be able to create the webpage more efficiently, and faster.
 
-## Local preview
+## What it does
+This is a website that can be used a portafolio to connect with more people, and show the work you have done over time. This helps showcase your ideas, and what is your focus.
 
-Open `index.html` directly in a browser or run:
 
-```bash
-cd "/Users/moi/Desktop/Personal Website"
-python3 -m http.server 8000
-```
+## Screenshot
+![screenshot](Screenshot 1.png)
 
-Then visit http://localhost:8000
-
-## Customize
-
-Update the content in `index.html` with your own name, bio, projects, and contact information.
-
+![screenshots](Screenshot 2.png)
 ## Files
 
 - `index.html` — page structure and content
