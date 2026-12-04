@@ -23,6 +23,12 @@ html {
   scroll-behavior: smooth;
 }
 
+#about,
+#projects,
+#contact {
+  scroll-margin-top: 8rem;
+}
+
 /* Base page typography, background, and text color */
 body {
   margin: 0;
@@ -32,6 +38,7 @@ body {
     radial-gradient(circle at 96% 6%, rgba(207, 161, 110, 0.18), transparent 26%),
     linear-gradient(180deg, #f7f1e8 0%, #f2e8d9 56%, #f6f0e6 100%);
   color: var(--text);
+  font-size: clamp(0.95rem, 0.92rem + 0.2vw, 1.05rem);
   line-height: 1.6;
 }
 
@@ -41,9 +48,9 @@ a {
   text-decoration: none;
 }
 
-/* Centers content and limits its maximum width */
+/* Centers content while scaling gutters and maximum width with the viewport */
 .container {
-  width: min(1120px, calc(100% - 2rem));
+  width: min(1440px, calc(100% - clamp(2rem, 8vw, 8rem)));
   margin: 0 auto;
 }
 
@@ -63,7 +70,7 @@ a {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: clamp(0.75rem, 2vw, 2rem);
 }
 
 .brand {
@@ -76,26 +83,45 @@ a {
 .site-nav {
   display: flex;
   align-items: center;
-  gap: 1.5rem;
+  gap: clamp(0.75rem, 2vw, 1.5rem);
   color: var(--muted);
   font-weight: 600;
 }
 
 .site-nav a {
+  position: relative;
   transition: color 0.2s ease;
 }
 
+.site-nav a::after {
+  position: absolute;
+  right: 0;
+  bottom: -0.35rem;
+  left: 0;
+  height: 2px;
+  background: var(--accent-dark);
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+}
+
 .site-nav a:hover,
-.site-nav a:focus-visible {
+.site-nav a:focus-visible,
+.site-nav a.active {
   color: var(--accent-dark);
 }
 
-/* Main heading and navigation button styles */
+.site-nav.is-moving a.active::after {
+  transform: scaleX(1);
+}
+
+/* Reusable button styles */
 .button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.85rem 1.2rem;
+  padding: clamp(0.7rem, 1vw, 0.85rem) clamp(1rem, 1.3vw, 1.2rem);
   border-radius: 999px;
   border: 1px solid transparent;
   background: var(--accent);
@@ -110,11 +136,6 @@ a {
   transform: translateY(-1px);
   background: var(--accent-dark);
   box-shadow: 0 18px 28px rgba(159, 79, 45, 0.23);
-}
-
-.button-small {
-  padding: 0.65rem 1rem;
-  font-size: 0.92rem;
 }
 
 .button-secondary {
@@ -132,14 +153,14 @@ a {
 
 /* The hero section uses a two-column introduction layout */
 .hero {
-  padding: 5.4rem 0 4rem;
+  padding: clamp(3rem, 7vw, 6.5rem) 0 clamp(3rem, 5vw, 4.5rem);
 }
 
 /* Hero text and portrait/card share the available width */
 .hero-grid {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 2.4rem;
+  grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
   align-items: center;
 }
 
@@ -175,19 +196,12 @@ h3 {
   font-size: 1.05rem;
 }
 
-.cta-row {
-  margin-top: 1.8rem;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.8rem;
-}
-
 /* Highlight card for a featured project or profile summary */
 .hero-card {
-  padding: 1.5rem;
+  padding: clamp(1.2rem, 2.4vw, 2rem);
   border: 1px solid var(--line);
   background: var(--surface);
-  border-radius: 24px;
+  border-radius: clamp(18px, 2vw, 28px);
   box-shadow: var(--shadow-card);
 }
 
@@ -240,7 +254,7 @@ h3 {
 
 /* Shared vertical spacing for main page sections */
 .section {
-  padding: 4.1rem 0;
+  padding: clamp(3rem, 6vw, 5rem) 0;
 }
 
 /* Alternating section background */
@@ -252,7 +266,7 @@ h3 {
 
 /* Header block above each content section */
 .section-head {
-  margin-bottom: 2rem;
+  margin-bottom: clamp(1.4rem, 3vw, 2.2rem);
 }
 
 .section-head h2 {
@@ -268,8 +282,8 @@ h3 {
 /* Places the About text and skills panel side by side */
 .about-grid {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 1.5rem;
+  grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+  gap: clamp(1rem, 3vw, 2rem);
 }
 
 .about-text {
@@ -279,7 +293,7 @@ h3 {
 
 /* Container for the skill tags */
 .skills-panel {
-  padding: 1.3rem;
+  padding: clamp(1rem, 2vw, 1.5rem);
   border: 1px solid var(--line);
   border-radius: 20px;
   background: var(--surface);
@@ -312,15 +326,15 @@ h3 {
 /* Three-column layout for project cards */
 .project-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: clamp(1rem, 2vw, 1.5rem);
 }
 
 /* Card raises slightly when hovered */
 .project-card {
   height: 100%;
   border: 1px solid var(--line);
-  border-radius: 22px;
+  border-radius: clamp(18px, 2vw, 24px);
   overflow: hidden;
   background: var(--surface-strong);
   box-shadow: var(--shadow-card);
@@ -334,13 +348,13 @@ h3 {
 
 /* Fixed-height visual area at the top of each project card */
 .project-visual {
-  height: 134px;
+  height: clamp(110px, 12vw, 170px);
   border-bottom: 1px solid var(--line);
 }
 
 /* Text and actions inside each project card */
 .project-body {
-  padding: 1.15rem;
+  padding: clamp(1rem, 1.8vw, 1.4rem);
 }
 
 .project-meta {
@@ -389,14 +403,14 @@ h3 {
 
 /* Footer layout and contact actions */
 .site-footer {
-  padding: 4rem 0 1.6rem;
+  padding: clamp(3rem, 6vw, 5rem) 0 1.6rem;
 }
 
 .footer-wrap {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1.2rem;
+  gap: clamp(1.2rem, 4vw, 3rem);
 }
 
 .footer-wrap h2 {
@@ -423,7 +437,6 @@ h3 {
 }
 
 /* Elements with this class animate into view as users scroll */
-/* Elements with this class animate into view as users scroll */
 .section-reveal {
   opacity: 0;
   transform: translateY(20px);
@@ -435,27 +448,55 @@ h3 {
   transform: translateY(0);
 }
 
-/* Tablet breakpoint: collapse multi-column layouts into one column */
+/* Tablet breakpoint: stack the introduction and about content */
 @media (max-width: 920px) {
-  .site-nav {
-    display: none;
-  }
-
   .hero-grid,
-  .about-grid,
-  .project-grid,
-  .footer-wrap {
+  .about-grid {
     grid-template-columns: 1fr;
   }
 
-  .hero {
-    padding-top: 4.2rem;
+  .hero-grid {
+    gap: 2rem;
+  }
+
+  .about-grid {
+    gap: 1rem;
+  }
+
+  .footer-wrap {
+    align-items: flex-start;
+    flex-direction: column;
   }
 }
 
-/* Mobile breakpoint: make action areas and buttons full width */
+/* Keep the full navigation visible on narrow screens without crowding the header */
+@media (max-width: 700px) {
+  .nav-wrap {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "brand"
+      "navigation";
+    row-gap: 0.35rem;
+    padding: 0.75rem 0;
+  }
+
+  .brand {
+    grid-area: brand;
+  }
+
+  .site-nav {
+    grid-area: navigation;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-top: 0.25rem;
+    font-size: 0.92rem;
+  }
+
+}
+
+/* Mobile breakpoint: make content actions easy to tap */
 @media (max-width: 620px) {
-  .cta-row,
   .project-actions,
   .footer-actions {
     flex-direction: column;
@@ -463,8 +504,39 @@ h3 {
   }
 
   .button,
-  .button-small,
   .button-secondary {
     width: 100%;
+  }
+
+  .hero-card {
+    padding: 1.2rem;
+  }
+
+  .mini-stats li {
+    gap: 0.75rem;
+  }
+
+  .mini-stats span {
+    text-align: right;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+
+  .section-reveal {
+    opacity: 1;
+    transform: none;
   }
 }

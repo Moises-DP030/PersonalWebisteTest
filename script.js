@@ -7,6 +7,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Animate sections when they enter the viewport.
   enableScrollReveal();
+
+  // Animate the navigation indicator as sections come into view.
+  enableNavigationAnimation();
 });
 
 // Updates the footer with the current year.
@@ -118,4 +121,89 @@ function enableScrollReveal() {
   );
 
   revealElements.forEach((element) => observer.observe(element));
+}
+
+// Tracks the current section and updates the matching navigation link.
+function enableNavigationAnimation() {
+  const navLinks = Array.from(document.querySelectorAll('.site-nav a[href^="#"]'));
+  const nav = document.querySelector('.site-nav');
+  const sections = navLinks
+    .map((link) => document.querySelector(link.getAttribute('href')))
+    .filter((section) => section instanceof HTMLElement);
+
+  if (!(nav instanceof HTMLElement) || sections.length === 0) {
+    return;
+  }
+
+  let idleTimer;
+  let isNavigatingToSection = false;
+
+  function showNavigationMotion() {
+    nav.classList.add('is-moving');
+    window.clearTimeout(idleTimer);
+    idleTimer = window.setTimeout(() => {
+      nav.classList.remove('is-moving');
+      isNavigatingToSection = false;
+    }, 700);
+  }
+
+  function setActiveLink(section) {
+    navLinks.forEach((link) => {
+      const isActive = section instanceof HTMLElement
+        && link.getAttribute('href') === `#${section.id}`;
+      link.classList.toggle('active', isActive);
+
+      if (isActive) {
+        link.setAttribute('aria-current', 'location');
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    });
+  }
+
+  function updateActiveLink() {
+    const contactSection = sections.find((section) => section.id === 'contact');
+    const isAtPageBottom = window.scrollY + window.innerHeight
+      >= document.documentElement.scrollHeight - 2;
+
+    if (contactSection && isAtPageBottom) {
+      setActiveLink(contactSection);
+      return;
+    }
+
+    const activationLine = Math.max(
+      nav.getBoundingClientRect().bottom,
+      window.innerHeight * 0.35
+    );
+    const visibleSections = sections.filter(
+      (section) => section.getBoundingClientRect().top <= activationLine
+    );
+    const currentSection = visibleSections[visibleSections.length - 1];
+
+    if (currentSection) {
+      setActiveLink(currentSection);
+    } else if (window.scrollY <= 0) {
+      setActiveLink(null);
+    }
+  }
+
+  window.addEventListener('scroll', () => {
+    showNavigationMotion();
+    if (!isNavigatingToSection) {
+      updateActiveLink();
+    }
+  }, { passive: true });
+
+  navLinks.forEach((link) => {
+    link.addEventListener('click', () => {
+      const section = document.querySelector(link.getAttribute('href'));
+      if (section instanceof HTMLElement) {
+        isNavigatingToSection = true;
+        setActiveLink(section);
+        showNavigationMotion();
+      }
+    });
+  });
+
+  updateActiveLink();
 }

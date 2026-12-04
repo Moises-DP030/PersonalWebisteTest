@@ -13,7 +13,7 @@ At first, it kept thinking I was making a webpage for video games, and any chang
 
 It keept adding links trough the html code, that i didn't ask for, and when I tried to change them to the links that I would need to use in any other change the agent would change them again. I would ask it to change the design of the bottons, but for some reason it would change it completely, even the link. I fixed it by just doing it my self, changing the links, but also the design. Later I used as an example the one that I made to ask the agen to do similarly to the others I wanted to change, so I wouldn't do one by one saving me time.
 
-
+I asked the agent to help me make the website resize, so it would fit in any screen is opened on. But it really wasn't working because it was just zooming in, and not really resizing the components in the page. I had to search on how it worked in other webpages, so I could come up with a conrecte explenantion on what I wanted the agent to do.
 
 
 - **What I asked for:** ...
