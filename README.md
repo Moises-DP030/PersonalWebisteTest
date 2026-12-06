@@ -13,5 +13,5 @@ This website can be used as a portfolio to connect with more people and showcase
 ![Screenshot 2](screenshots/Screenshot_2.png)
 
 
-## Files
+## What I'd do differently
 I would like to make it so that I can add things without having to come back to the code and change them.

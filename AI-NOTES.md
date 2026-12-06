@@ -9,7 +9,7 @@ I gave it basic instructions to make a webpage that I could use as a personal po
 
 I was really surprised by how fast it created the structure for the website, and it even came up with its own design. It saved me a lot of time by writing a lot of the JavaScript for the functionality of the webpage, which means I can make changes to the design with minimal effort.
 
-## What it got wrong  ← the biggest section
+## What it got wrong 
 At first, it kept thinking I was making a webpage for video games, and any change I asked it to make, it would build around video games. I was trying to make a more minimalistic and user-friendly webpage, but it kept adding more things about video games. I fixed it by writing a more detailed prompt about the design, the structure, and how the user experience should feel.
 
 It kept adding links throughout the HTML code that I didn't ask for, and when I changed them to the links I actually needed, the agent would change them again on any later change. I would ask it to change the design of the buttons, but for some reason it would change them completely, even the link. I fixed it by doing it myself, changing the links and the design. Later, I used the one I made as an example and asked the agent to do something similar for the others I wanted to change, so I wouldn't have to do them one by one, saving me time.
