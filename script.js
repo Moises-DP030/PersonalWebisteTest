@@ -29,7 +29,6 @@ function getProjects() {
       description: 'A personal site refresh focused on clean structure, warm visuals, and responsive design.',
       primaryTag: 'App',
       secondaryTag: 'In progress',
-      liveUrl: 'https://github.com/Moises-DP030/Text-Adventure-Game.git',
       codeUrl: 'https://github.com/Moises-DP030/Text-Adventure-Game.git',
       gradient: 'linear-gradient(135deg, #000000, #473520)'
     },
@@ -38,7 +37,6 @@ function getProjects() {
       description: 'My work from the Karel weeks of COSC 10001 at TCU. Karel is a robot with very limited knowlage, that only knows 4 commands.',
       primaryTag: 'Robot',
       secondaryTag: 'Finished',
-      liveUrl: 'https://github.com/Moises-DP030/karel-starter.git',
       codeUrl: 'https://github.com/Moises-DP030/karel-starter.git',
       gradient: 'linear-gradient(135deg, #000000, #473520)'
     },
@@ -47,7 +45,6 @@ function getProjects() {
       description: 'Small webpage project that will be used as a protafolio to show my projects, and connect with others. ',
       primaryTag: 'Webpage',
       secondaryTag: 'In progress ',
-      liveUrl: 'https://github.com/Moises-DP030/PersonalWebisteTest.git',
       codeUrl: 'https://github.com/Moises-DP030/PersonalWebisteTest.git',
       gradient: 'linear-gradient(135deg, #000000, #473520)'
     }
@@ -74,7 +71,6 @@ function createProjectCard(project) {
     <h3>${project.title}</h3>
     <p>${project.description}</p>
     <div class="project-actions">
-      <a class="button" href="${project.liveUrl}" target="_blank" rel="noreferrer">Live</a>
       <a class="button button-secondary" href="${project.codeUrl}" target="_blank" rel="noreferrer">Code</a>
     </div>
   `;
