@@ -2,6 +2,9 @@ document.addEventListener('DOMContentLoaded', () => {
   // Keep footer year current automatically.
   setCurrentYear();
 
+  // Use a resilient external-link behavior for environments that block normal anchor navigation.
+  enableLinkedInLinkFallback();
+
   // Build all project cards from one editable list.
   renderProjects();
 
@@ -11,6 +14,24 @@ document.addEventListener('DOMContentLoaded', () => {
   // Animate the navigation indicator as sections come into view.
   enableNavigationAnimation();
 });
+
+function enableLinkedInLinkFallback() {
+  const linkedInLink = document.getElementById('linkedin-link');
+  if (!(linkedInLink instanceof HTMLAnchorElement)) {
+    return;
+  }
+
+  linkedInLink.addEventListener('click', (event) => {
+    const url = linkedInLink.href;
+    const popup = window.open(url, '_blank', 'noopener,noreferrer');
+
+    // If a popup is blocked, continue with same-tab navigation.
+    if (!popup) {
+      event.preventDefault();
+      window.location.href = url;
+    }
+  });
+}
 
 // Updates the footer with the current year.
 function setCurrentYear() {

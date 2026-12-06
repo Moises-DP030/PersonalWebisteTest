@@ -16,6 +16,7 @@ It kept adding links throughout the HTML code that I didn't ask for, and when I 
 
 I asked the agent to help me make the website resize so it would fit any screen it is opened on. But it wasn't working because it was just zooming in and not really resizing the components on the page. I had to search for how it works on other webpages so I could come up with a concrete explanation of what I wanted the agent to do.
 
+When I published the page, in GitHub, the link for linkedin would not work. So I had to search why would a www.page, would not work in a Github published page. Then after understanding why I had to use a https:// URL. I asked the agent to fix the problem.
 
 
 ## What I had to understand myself
