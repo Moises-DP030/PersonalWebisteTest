@@ -13,5 +13,5 @@ This website can be used as a portfolio to connect with more people and showcase
 ![Screenshot 2](screenshots/Screenshot_2.png)
 
 
-## What I'd do differently
-I would like to make it so that I can add things without having to come back to the code and change them.
+## What I'd add next
+I would add a way so that if I have to add a new project, I don't have to comeback to to the code to add it.
