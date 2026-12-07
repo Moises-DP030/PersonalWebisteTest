@@ -6,7 +6,7 @@ A modern single-page personal portfolio website built with plain HTML, CSS, and 
 
 This website can be used as a portfolio to connect with more people and showcase the work you have done over time. It helps highlight your ideas and what you focus on.
 
-##How to run it
+## How to run it
 
 The HTML file contains the structure, so if you want to change text, or links. You can you inside the index.html to change them. This file is also the one that is going to let you test the webpage with out having to publish it.
 
