@@ -25,6 +25,8 @@ I forgot to ask the agent to write comments on the blocks of code it wrote so I 
 
 I had to understand how to use CSS and JavaScript to change things in the design on my own, so I could use that as an example.
 
+I had to understand how publishing a webpage trough Github worked, and also how making changes to the code and updating the webpage was managed.
+
 ## What I'd do differently
 
 I think I would do more research about what I want to do and how, before starting the project. That way, I would have a clearer path for how to make it.
