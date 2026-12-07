@@ -23,7 +23,8 @@ When I published the page, in GitHub, the link for linkedin would not work. So I
 
 I forgot to ask the agent to write comments on the blocks of code it wrote so I wouldn't get lost.
 
-I had to understand how to use CSS and JavaScript to change things in the design on my own, so I could use that as an example.
+I had to understand how to use CSS and JavaScript to change things in the design on my own, so I could use that as an example. Like 
+having to understand how did actually CSS, JavaScript, and HTML could connect with each other to control the design of the webpage, but also the functionality of the design. HTML mainly being the structure, and JavaScript, and CSS being the functionality and design.
 
 I had to understand how publishing a webpage trough Github worked, and also how making changes to the code and updating the webpage was managed.
 
