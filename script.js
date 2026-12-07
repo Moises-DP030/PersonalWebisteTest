@@ -55,7 +55,7 @@ function getProjects() {
     },
     {
       title: 'Karel-Starter',
-      description: 'My work from the Karel weeks of COSC 10001 at TCU. Karel is a robot with very limited knowlage, that only knows 4 commands.',
+      description: 'My work from the Karel weeks of COSC 10001 at TCU. Karel is a robot with very limited knowledge that only knows 4 commands.',
       primaryTag: 'Robot',
       secondaryTag: 'Finished',
       codeUrl: 'https://github.com/Moises-DP030/karel-starter.git',
@@ -63,7 +63,7 @@ function getProjects() {
     },
     {
       title: 'Personal Website',
-      description: 'Small webpage project that will be used as a protafolio to show my projects, and connect with others. ',
+      description: 'Small webpage project that will be used as a portfolio to show my projects and connect with others.',
       primaryTag: 'Webpage',
       secondaryTag: 'In progress ',
       codeUrl: 'https://github.com/Moises-DP030/PersonalWebisteTest.git',
