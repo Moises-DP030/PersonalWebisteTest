@@ -18,9 +18,9 @@ You would want to connect the project to a repository in your github, so after t
 If you go to your repository settings, then to pages,  under "Branch"  you select "main", and /(root) and hit save. Then you can edit thing like the Domain, and other things.
 
 ## Screenshots
-![Screenshot 1](screenshots/Screenshot_3.png)
+![Screenshot 3](screenshots/Screenshot_3.png)
 
-![Screenshot 2](screenshots/Screenshot_4.png)
+![Screenshot 4](screenshots/Screenshot_4.png)
 
 
 ## What I'd add next
