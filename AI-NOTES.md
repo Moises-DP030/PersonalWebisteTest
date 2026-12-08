@@ -18,6 +18,8 @@ I asked the agent to help me make the website resize so it would fit any screen 
 
 When I published the page, in GitHub, the link for linkedin would not work. So I had to search why would a www.page, would not work in a Github published page. Then after understanding why I had to use a https:// URL, I fixed it iside the HTML code, and asked the agent to verify that it was correct. A www. address only works if you buy a custom domain and point it at GitHub Pages.
 
+I started to have problems anagain with the linkedin link, since it opened two tabs, it opened the link in the same tab as the page, and a new one for the same link. I did ask the agent to identify any problem, and explained the results, but still, the problem persisted. A few edits on the HTML code and asking the agent to revise it, it worked.
+
 
 ## What I had to understand myself
 
